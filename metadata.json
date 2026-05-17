@@ -1,0 +1,9 @@
+{
+  "name": "Blessings Tech Soln Cards",
+  "description": "Design professional invitation cards with drag-and-drop functionality, generate unique QR codes and serial numbers for each guest, and share instantly via WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [],
+  "version": "1.0.0",
+  "author": "Blessings Tech Solutions",
+  "tags": ["invitation", "cards", "qr-code", "whatsapp", "design", "drag-drop"]
+}

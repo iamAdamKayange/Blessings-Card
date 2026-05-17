@@ -1,0 +1,80 @@
+{
+  "name": "blessings-tech-cards",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Professional invitation card designer with QR codes and WhatsApp integration",
+  "author": "Blessings Tech Solutions",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite --port=3000 --host=0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "build:prod": "vite build --mode production",
+    "preview": "vite preview",
+    "clean": "rm -rf dist node_modules/.vite",
+    "lint": "tsc --noEmit",
+    "lint:fix": "tsc --noEmit && eslint src --fix",
+    "preview:prod": "vite preview --port 4173",
+    "netlify:build": "npm run build",
+    "vercel:build": "npm run build"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "@supabase/supabase-js": "^2.105.4",
+    "clsx": "^2.1.1",
+    "html-to-image": "^1.11.13",
+    "html5-qrcode": "^2.3.8",
+    "jspdf": "^4.2.1",
+    "konva": "^10.3.0",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "react-konva": "^19.2.4",
+    "react-router-dom": "^7.15.1",
+    "recharts": "^3.8.1",
+    "tailwind-merge": "^3.6.0",
+    "use-image": "^1.1.4",
+    "uuid": "^14.0.0",
+    "vite": "^6.2.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.0",
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@types/react-router-dom": "^5.3.3",
+    "autoprefixer": "^10.5.0",
+    "postcss": "^8.5.14",
+    "tailwindcss": "^3.4.19",
+    "tsx": "^4.21.0",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "keywords": [
+    "invitation-cards",
+    "qr-codes",
+    "whatsapp-integration",
+    "event-management",
+    "react",
+    "supabase"
+  ]
+}
