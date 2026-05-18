@@ -16,6 +16,9 @@ import { Landing } from '@/pages/Landing';
 import { Project } from '@/types/project';
 import { useDatabase } from '@/hooks/useDatabase';
 import { useAuth } from '@/context/AuthContext';
+import { ProtectedRoute } from '@/components/ProtectedRoute';
+import { SessionTimeoutWarning } from '@/components/SessionTimeoutWarning';
+import { Shield, AlertTriangle } from 'lucide-react';
 
 // Inner app component (protected content - only visible when logged in)
 function AppContent() {
@@ -23,7 +26,28 @@ function AppContent() {
   const [currentPage, setCurrentPage] = useState('dashboard');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const { isInitialized, error } = useDatabase();
+  const { isSessionExpired, refreshSession, logout } = useAuth();
   const [forceShow, setForceShow] = useState(false);
+  const [sessionWarning, setSessionWarning] = useState(false);
+
+  // Check session expiry periodically
+  useEffect(() => {
+    const checkSession = setInterval(() => {
+      if (isSessionExpired && isSessionExpired()) {
+        setSessionWarning(true);
+      }
+    }, 60000); // Check every minute
+    
+    return () => clearInterval(checkSession);
+  }, [isSessionExpired]);
+
+  // Handle session refresh
+  const handleRefreshSession = async () => {
+    if (refreshSession) {
+      await refreshSession();
+      setSessionWarning(false);
+    }
+  };
 
   // Force show UI after 3 seconds regardless of init state
   useEffect(() => {
@@ -82,7 +106,7 @@ function AppContent() {
         <div className="flex items-center justify-center h-screen">
           <div className="text-center max-w-md mx-auto p-6">
             <div className="bg-red-50 rounded-full p-4 mx-auto mb-4 w-16 h-16 flex items-center justify-center">
-              <span className="text-2xl">⚠️</span>
+              <AlertTriangle className="w-8 h-8 text-red-500" />
             </div>
             <h3 className="text-lg font-semibold text-red-800 mb-2">Connection Error</h3>
             <p className="text-red-600 mb-4">{error}</p>
@@ -92,6 +116,33 @@ function AppContent() {
             >
               Reload Page
             </button>
+          </div>
+        </div>
+      );
+    }
+
+    // Session expiry warning (old style)
+    if (sessionWarning) {
+      return (
+        <div className="flex items-center justify-center h-screen">
+          <div className="text-center max-w-md mx-auto p-6 bg-yellow-50 dark:bg-yellow-900/20 rounded-xl">
+            <Shield className="w-12 h-12 text-yellow-500 mx-auto mb-4" />
+            <h3 className="text-lg font-semibold text-yellow-800 dark:text-yellow-300 mb-2">Session Expiring Soon</h3>
+            <p className="text-yellow-600 dark:text-yellow-400 mb-4">Your session will expire soon. Please refresh to continue.</p>
+            <div className="flex gap-3 justify-center">
+              <button 
+                onClick={handleRefreshSession} 
+                className="px-4 py-2 bg-primary-600 text-white rounded-lg"
+              >
+                Refresh Session
+              </button>
+              <button 
+                onClick={logout} 
+                className="px-4 py-2 bg-gray-600 text-white rounded-lg"
+              >
+                Logout
+              </button>
+            </div>
           </div>
         </div>
       );
@@ -177,7 +228,11 @@ function AppContent() {
             </div>
           );
         }
-        return <Reports project={selectedProject} onUpdate={handleUpdateProject} />;
+        return (
+          <ProtectedRoute adminOnly={true} onUnauthorized={() => setCurrentPage('dashboard')}>
+            <Reports project={selectedProject} onUpdate={handleUpdateProject} />
+          </ProtectedRoute>
+        );
       default:
         return <Dashboard onSelectProject={handleSelectProject} />;
     }
@@ -196,6 +251,9 @@ function AppContent() {
         </main>
       </div>
       <Footer />
+      
+      {/* Session Timeout Warning Modal */}
+      <SessionTimeoutWarning />
     </div>
   );
 }
