@@ -110,7 +110,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const login = async (credentials: LoginCredentials): Promise<boolean> => {
     setIsLoading(true);
     try {
-      const user = await loginUser(credentials.email, credentials.password, credentials.rememberMe);
+      const user = await loginUser(credentials.email, credentials.password);
       if (user) {
         setUser(user);
         setIsAuthenticated(true);

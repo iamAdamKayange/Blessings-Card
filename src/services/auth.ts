@@ -24,7 +24,7 @@ export interface RegisterData {
 
 // src/services/auth.ts - Updated login
 
-export const loginUser = async (email: string, password: string, rememberMe: boolean | undefined): Promise<User | null> => {
+export const loginUser = async (email: string, password: string): Promise<User | null> => {
   console.log('📧 Attempting login for:', email);
   
   try {
